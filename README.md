@@ -1,53 +1,54 @@
+# PyAnalytics – Python Expense Tracker
 
-# PyAnalytics – Local Automation & Data Processing Hub
+PyAnalytics is a menu-driven expense tracking application built using Python. It helps users manage expenses, analyze spending, search transactions, and export reports.
 
-## Project Overview
-PyAnalytics is a Python-based expense analysis application that reads expense records from a CSV file and generates useful spending summaries.
+## Week 2 Features
 
-## Features
-- Read expense records from CSV files.
-- Calculate total spending.
-- Display category-wise expense totals.
-- Identify the biggest expense.
-- Display monthly spending summaries.
-- Interactive command-line menu.
-
-## Technologies Used
-- Python 3
-- CSV Module
-- Dictionaries
-- Functions
-- Loops
-- File Handling
+- Object-oriented programming using `Expense` and `ExpenseTracker` classes.
+- Modular code organization using `tracker.py`, `storage.py`, and `main.py`.
+- CSV data loading and cleaning.
+- Handles invalid amounts, blank fields, and extra spaces.
+- Displays all expenses.
+- Calculates category-wise totals.
+- Finds the biggest expense.
+- Calculates total and monthly spending.
+- Adds new expenses to the CSV file.
+- Searches expenses by description (case-insensitive).
+- Exports category-wise totals to `report.json`.
 
 ## Project Structure
 
+```text
 PyAnalytics/
-├── main.py
 ├── data/
-│   └── expenses.csv
-└── README.md
+│   ├── expenses.csv
+│   └── expenses_backup.csv
+├── main.py
+├── tracker.py
+├── storage.py
+├── report.json
+├── README.md
+└── .gitignore
+```
+
+## Technologies Used
+
+- Python 3
+- CSV
+- JSON
+- Object-Oriented Programming
+- PyCharm
 
 ## How to Run
 
-1. Install Python 3.
-2. Open the project folder in PyCharm.
-3. Run the following command:
+1. Clone the repository.
+2. Open the project folder.
+3. Run:
 
 ```bash
 python main.py
 ```
 
-## Sample Results
+## Author
 
-- Total Expenses: 8311.00
-- Biggest Expense: Shoes – 1450.00
-- Number of Records: 20
-- Monthly Analysis: March and April 2025
-
-## Learning Outcomes
-This project helped me practise Python functions, file handling, CSV processing, dictionaries, loops and formatted terminal output.
-
-## Internship
-SkillMe – Python Internship  
-Week 1 Task: Read a CSV and Summarise It.
+Bhaskar LU
