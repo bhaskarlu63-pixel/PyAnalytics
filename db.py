@@ -3,11 +3,10 @@ import sqlite3
 import csv
 from pathlib import Path
 
-# Database file location
 DB_FILE = Path(__file__).parent / "expenses.db"
 
 
-# 1. Connect to database and create table
+# Connect to database and create table
 def get_connection():
     conn = sqlite3.connect(DB_FILE)
 
@@ -26,20 +25,21 @@ def get_connection():
     return conn
 
 
-# 2. Add a new expense
+# Add expense
 def add_expense(date, category, description, amount):
     conn = get_connection()
 
     try:
-        cursor = conn.execute(
-            """
+        cursor = conn.execute("""
             INSERT OR IGNORE INTO expenses
             (date, category, description, amount)
             VALUES (?, ?, ?, ?)
-            """,
-            (date.strip(), category.strip().title(),
-             description.strip(), amount)
-        )
+        """, (
+            date.strip(),
+            category.strip().title(),
+            description.strip(),
+            amount
+        ))
 
         conn.commit()
         return cursor.rowcount == 1
@@ -48,7 +48,7 @@ def add_expense(date, category, description, amount):
         conn.close()
 
 
-# 3. Get all expenses
+# Get all expenses
 def get_all():
     conn = get_connection()
 
@@ -56,7 +56,7 @@ def get_all():
         cursor = conn.execute("""
             SELECT id, date, category, description, amount
             FROM expenses
-            ORDER BY date
+            ORDER BY date, id
         """)
 
         return cursor.fetchall()
@@ -65,7 +65,7 @@ def get_all():
         conn.close()
 
 
-# 4. Calculate category-wise totals
+# Get category-wise totals
 def totals_by_category(month=None):
     conn = get_connection()
 
@@ -93,7 +93,7 @@ def totals_by_category(month=None):
         conn.close()
 
 
-# 5. Import old CSV data into SQLite
+# Import CSV data
 def import_csv(path):
     imported = 0
     skipped = 0
@@ -109,8 +109,7 @@ def import_csv(path):
             if not reader.fieldnames or not required_fields.issubset(
                 set(reader.fieldnames)
             ):
-                print("Error: CSV has missing or incorrect headers.")
-                return 0, 0
+                raise ValueError("CSV has missing or incorrect headers.")
 
             for row in reader:
                 try:
@@ -144,3 +143,20 @@ def import_csv(path):
         raise OSError(f"Could not read CSV file: {error}")
 
     return imported, skipped
+
+
+# Delete expense using its ID
+def delete_expense(expense_id):
+    conn = get_connection()
+
+    try:
+        cursor = conn.execute(
+            "DELETE FROM expenses WHERE id = ?",
+            (expense_id,)
+        )
+
+        conn.commit()
+        return cursor.rowcount > 0
+
+    finally:
+        conn.close()

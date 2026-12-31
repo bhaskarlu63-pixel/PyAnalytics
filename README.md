@@ -1,77 +1,167 @@
-# PyAnalytics – SQLite Expense Tracker
+# PyAnalytics – Local Automation & Data Processing Hub
 
-PyAnalytics is a Python-based expense tracking and reporting application. It uses SQLite for persistent data storage and argparse for command-line operations.
+**Developed by: Bhaskar LU**
 
-## Week 3 Features
+## About the Project
 
-- SQLite database integration using Python's built-in `sqlite3` module.
-- Automatic database and table creation.
-- Add and retrieve expenses using SQL queries.
-- Category-wise expense summaries using `GROUP BY`.
-- Import existing CSV data into SQLite.
-- Duplicate prevention using database constraints.
-- Monthly expense filtering.
-- Command-line interface using `argparse`.
-- Error handling for missing files and invalid input.
-- Parameterised SQL queries using `?` placeholders.
+PyAnalytics is a Python-based personal expense tracking system developed as part of my SkillMe Remote Python Internship.
+
+The project helps users manage daily expenses, track spending, view category-wise reports, and analyze monthly expenses. It includes a command-line interface and a Flask-based web dashboard connected to an SQLite database.
+
+## Features
+
+- Add new expense records.
+- View all saved expenses.
+- Calculate total spending.
+- View category-wise expense summaries.
+- Filter expenses by month.
+- Import expense records from CSV files.
+- Store expense data in an SQLite database.
+- Delete unwanted expense records.
+- Validate expense amounts before saving.
+- Display an interactive web dashboard.
+- Run automated tests using pytest.
+
+## Technologies Used
+
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- CSV
+- pytest
+- Git and GitHub
+- PyCharm
 
 ## Project Structure
 
 ```text
 PyAnalytics/
+│
 ├── data/
-│   └── expenses.csv
+│   ├── expenses.csv
+│   └── expenses_backup.csv
+│
+├── templates/
+│   ├── index.html
+│   └── expenses.html
+│
+├── app.py
 ├── db.py
-├── expenses.db
 ├── main.py
 ├── tracker.py
 ├── storage.py
-├── README.md
-└── .gitignore
+├── test_app.py
+├── requirements.txt
+├── expenses.db
+└── README.md
 ```
 
-## Technologies Used
+## Installation and Setup
 
-- Python 3
-- SQLite
-- SQL
-- argparse
-- CSV
-- Git and GitHub
-- PyCharm
-
-## How to Run
-
-### Import CSV data
+### 1. Clone the repository
 
 ```bash
-python main.py import data/expenses.csv
+git clone https://github.com/bhaskarlu63-pixel/PyAnalytics.git
 ```
 
-### Display category-wise summary
+### 2. Open the project folder
 
 ```bash
-python main.py summary
+cd PyAnalytics
 ```
 
-### Display monthly summary
+### 3. Create a virtual environment
 
 ```bash
-python main.py summary --month 2025-03
+python -m venv .venv
 ```
 
-### Add a new expense
+### 4. Activate the virtual environment
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 5. Install the required packages
 
 ```bash
-python main.py add 2025-04-29 Food "Lunch" 200
+pip install -r requirements.txt
 ```
 
-### Display help
+## Running the Application
+
+Start the Flask web application using:
 
 ```bash
-python main.py --help
+flask --app app run
 ```
+
+Open the following URL in your browser:
+
+http://127.0.0.1:5000
+
+## Running Automated Tests
+
+Run the following command:
+
+```bash
+python -m pytest -v
+```
+
+The project includes four automated tests:
+
+1. Testing expense addition.
+2. Testing category-wise totals.
+3. Testing invalid CSV row handling.
+4. Testing monthly expense filtering.
+
+## Database
+
+The application uses SQLite to store expense records.
+
+The database includes:
+- Expense ID
+- Date
+- Category
+- Description
+- Amount
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Python programming and modular development.
+- Object-oriented programming.
+- Database management using SQLite.
+- Building web applications using Flask.
+- Handling CSV files and data validation.
+- Writing automated tests using pytest.
+- Managing projects using Git and GitHub.
+
+## Future Improvements
+
+- Add user authentication.
+- Add graphical expense reports.
+- Export monthly reports as CSV or PDF.
+- Add monthly budget tracking.
+- Improve the dashboard design.
 
 ## Author
 
-Bhaskar LU
+**Bhaskar LU**
+
+Python Developer Intern | Computer Science and Engineering Student
+
+GitHub: https://github.com/bhaskarlu63-pixel
+
+Project Repository: https://github.com/bhaskarlu63-pixel/PyAnalytics
+
+---
+
+**Developed as part of the SkillMe Remote Python Internship.**
+
+*Learning, Building and Improving with Python.*
