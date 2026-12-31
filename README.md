@@ -1,32 +1,31 @@
-# PyAnalytics – Python Expense Tracker
+# PyAnalytics – SQLite Expense Tracker
 
-PyAnalytics is a menu-driven expense tracking application built using Python. It helps users manage expenses, analyze spending, search transactions, and export reports.
+PyAnalytics is a Python-based expense tracking and reporting application. It uses SQLite for persistent data storage and argparse for command-line operations.
 
-## Week 2 Features
+## Week 3 Features
 
-- Object-oriented programming using `Expense` and `ExpenseTracker` classes.
-- Modular code organization using `tracker.py`, `storage.py`, and `main.py`.
-- CSV data loading and cleaning.
-- Handles invalid amounts, blank fields, and extra spaces.
-- Displays all expenses.
-- Calculates category-wise totals.
-- Finds the biggest expense.
-- Calculates total and monthly spending.
-- Adds new expenses to the CSV file.
-- Searches expenses by description (case-insensitive).
-- Exports category-wise totals to `report.json`.
+- SQLite database integration using Python's built-in `sqlite3` module.
+- Automatic database and table creation.
+- Add and retrieve expenses using SQL queries.
+- Category-wise expense summaries using `GROUP BY`.
+- Import existing CSV data into SQLite.
+- Duplicate prevention using database constraints.
+- Monthly expense filtering.
+- Command-line interface using `argparse`.
+- Error handling for missing files and invalid input.
+- Parameterised SQL queries using `?` placeholders.
 
 ## Project Structure
 
 ```text
 PyAnalytics/
 ├── data/
-│   ├── expenses.csv
-│   └── expenses_backup.csv
+│   └── expenses.csv
+├── db.py
+├── expenses.db
 ├── main.py
 ├── tracker.py
 ├── storage.py
-├── report.json
 ├── README.md
 └── .gitignore
 ```
@@ -34,19 +33,43 @@ PyAnalytics/
 ## Technologies Used
 
 - Python 3
+- SQLite
+- SQL
+- argparse
 - CSV
-- JSON
-- Object-Oriented Programming
+- Git and GitHub
 - PyCharm
 
 ## How to Run
 
-1. Clone the repository.
-2. Open the project folder.
-3. Run:
+### Import CSV data
 
 ```bash
-python main.py
+python main.py import data/expenses.csv
+```
+
+### Display category-wise summary
+
+```bash
+python main.py summary
+```
+
+### Display monthly summary
+
+```bash
+python main.py summary --month 2025-03
+```
+
+### Add a new expense
+
+```bash
+python main.py add 2025-04-29 Food "Lunch" 200
+```
+
+### Display help
+
+```bash
+python main.py --help
 ```
 
 ## Author
